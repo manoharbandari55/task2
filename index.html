@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TASK</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <div class="brand">Contact Form & To‑Do App</div>
+      <nav class="main-nav">
+        <a href="#contact" data-target="contact" class="active">Contact</a>
+        <a href="#todo" data-target="todo">To‑Do</a>
+      </nav>
+    </header>
+
+    <main class="main-grid">
+      <section id="contact" class="panel" tabindex="-1">
+        <h2>Contact Form</h2>
+        <form id="contactForm" class="rowed" novalidate>
+          <div>
+            <label for="name">Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" required />
+            <small id="nameError" class="error" aria-live="polite"></small>
+          </div>
+
+          <div>
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" required />
+            <small id="emailError" class="error" aria-live="polite"></small>
+          </div>
+
+          <div>
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" />
+          </div>
+
+          <div>
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+            <small id="messageError" class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Send</button>
+            <button type="reset" class="ghost">Reset</button>
+          </div>
+          <div id="formStatus" role="status" aria-live="polite" class="small"></div>
+        </form>
+      </section>
+
+      <section id="todo" class="panel" tabindex="-1">
+        <h2>To‑Do List</h2>
+        <form id="todoForm">
+          <input id="newTodo" placeholder="Add a new task..." autocomplete="off" required />
+          <button class="primary">Add</button>
+        </form>
+
+        <ul id="list" class="list" aria-live="polite"></ul>
+
+        <div class="controls">
+          <button id="clearDone" class="ghost">Clear Completed</button>
+          <button id="clearAll" class="ghost">Clear All</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
